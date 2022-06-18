@@ -1,0 +1,1 @@
+**Modot** is a mod loader intended for applications made using [Godot](https://godotengine.org/). It draws inspiration from other mod loading systems, such as that of [RimWorld](https://rimworldgame.com), and is intended to be simple, but at the same time, efficient.
