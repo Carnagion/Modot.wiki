@@ -16,7 +16,7 @@ Specifically, a mod's metadata contains the following information:
 
 Any directory with a `Mod.xml` file is considered to be a mod directory. It follows from this that for **Modot** to successfully recognise and load a mod from a directory, it *must* contain a `Mod.xml` file directly inside it.
 
-Here is a sample `Mod.xml` file:
+A sample `Mod.xml` file would look something like:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Mod>
@@ -45,3 +45,21 @@ Here is a sample `Mod.xml` file:
     </Before>
 </Mod>
 ```
+
+The `Id`, `Name`, and `Author` elements must always be present in the metadata file. `Dependencies`, `Incompatible`, `After`, and `Before` are not mandatory, as it is not always the case that a mod has dependencies, incompatibilities, or other load order requirements.
+
+The mod metadata file must also be valid for a mod to be loaded successfully. A valid metadata file has valid XML, contains the `Id`, `Name`, and `Author` elements with relevent data, and does not contain the mod's own ID in the `Dependencies`, `Incompatible`, `After`, or `Before` elements.
+
+# Assemblies
+
+A mod directory can have an optional `Assemblies` sub-directory. Any `.dll` files present in this directory will be loaded as C# assemblies when the mod is loaded.
+
+It is important to note that assemblies are lazy-loaded due to the lazy nature of LINQ and `IEnumerable<T>`. This means that if a developer chooses to not execute code from mod assemblies, the assemblies will probably never be loaded at all, unless the developer iterates over them at least once.
+
+# XML data
+
+A mod directory can have an optional `Data` sub-directory. Any `.xml` files present in this directory will be loaded and then composed into a single `XmlNode` when the mod is loaded.
+
+# Resource packs
+
+A mod directory can have an optional `Resources` sub-directory. Any `.pck` files present in this directory will be loaded as resource packs when the mod is loaded.
