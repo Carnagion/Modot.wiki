@@ -3,7 +3,9 @@ These are all optional - meaning it is possible to have a mod with multiple asse
 
 # Mod metadata
 
-When loading mods, **Modot** does not actually load it all in one go. Instead, it loads mod *metadata* first. The metadata of a mod contains information about its name, author, and so on, but most importantly, it contains information about dependencies, incompatibilities, and load order. This information is crucial to have, as it lets **Modot** perform validity checks and load mods in the correct order to prevent conflicts or other issues.
+When loading mods, **Modot** does not actually load them all in one go. Instead, it loads each mod's *metadata* first.
+
+The metadata of a mod contains information about its name, author, and so on, but most importantly, it contains information about dependencies, incompatibilities, and load order. This information is crucial to have, as it lets **Modot** perform validity checks and load mods in the correct order to prevent conflicts or other issues.
 
 Specifically, a mod's metadata contains the following information:
 - `Id`: This is the unique ID of a mod. No two mods can have the same ID.
