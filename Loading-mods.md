@@ -76,7 +76,7 @@ As seen in the above examples, Godot filesystem paths (paths beginning with `use
 
 In most cases, this can be fixed by converting the paths using `ProjectSettings.GlobalizePath(string)`. However, this method only works with `user://` paths on export. `res://` paths may not actually have a native OS equivalent, as the project could be running on a "virtualized" filesystem or be compressed into a single `.pck` file (to reduce project size).
 
-This poses a problem, since it means that mods cannot be loaded from `res://` file paths. Thankfully, **Modot** offers a workaround for this. Mod directories in `res://` (or any of its subdirectories) can simply be copied over to a directory `user://` before loading them. This can be accomplished using the `Directory.CopyContents(string, string, bool)` extension method found in the `Godot.Utility.Extensions` namespace.
+This poses a problem, since it means that mods cannot be loaded from `res://` file paths. Thankfully, **Modot** offers a workaround for this. Mod directories in `res://` (or any of its subdirectories) can simply be copied over to a directory in `user://` before loading them. This can be accomplished using the `Directory.CopyContents(string, string, bool)` extension method found in the `Godot.Utility.Extensions` namespace.
 
 `CopyContents()` allows all files inside a directory to be copied to another location - with the option to copy recursively as well.  
 For example, a mod in `res://Mods/Mod 1` can be loaded like so:
