@@ -49,7 +49,7 @@ Note that here a `Select()` operation need not be performed as the C# filesystem
 
 **Modot** also provides a way to load a mod individually, which bypasses all restrictions related to dependencies, incompatibilities, and load order, and simply loads the mod. This is not recommended as it may lead to elusive errors when other mods are loaded.
 
-Regardless, it does have its uses, such as ensuring that a particular mod is always loaded, or is always loaded in a specific position regardless of load order.
+Nevertheless, it does have its uses, such as ensuring that a particular mod is always loaded, or is always loaded in a specific position regardless of load order.
 
 `ModLoader.LoadMod(string)` loads a mod individually. It takes in the mod's directory path as a `string`, loads the mod, and returns it as a `Mod`.
 
@@ -76,7 +76,7 @@ As seen in the above examples, Godot filesystem paths (paths beginning with `use
 
 In most cases, this can be fixed by converting the paths using `ProjectSettings.GlobalizePath(string)`. However, this method only works with `user://` paths on export. `res://` paths may not actually have a native OS equivalent, as the project could be running on a "virtualized" filesystem or be compressed into a single `.pck` file (to reduce project size).
 
-This poses a problem, since it means that mods cannot be loaded from `res://` file paths. Thankfully, **Modot** offers a workaround for this. Mod directories in `res://` (or any of its subdirectories) can simply be copied over to a directory `user://` before loading them. This can be accomplished using the `Directory.CopyContents(string, string, bool)` extension method found in the `Godot.Modding.Utility.Extensions` namespace.
+This poses a problem, since it means that mods cannot be loaded from `res://` file paths. Thankfully, **Modot** offers a workaround for this. Mod directories in `res://` (or any of its subdirectories) can simply be copied over to a directory `user://` before loading them. This can be accomplished using the `Directory.CopyContents(string, string, bool)` extension method found in the `Godot.Utility.Extensions` namespace.
 
 `CopyContents()` allows all files inside a directory to be copied to another location - with the option to copy recursively as well.  
 For example, a mod in `res://Mods/Mod 1` can be loaded like so:
@@ -89,8 +89,10 @@ using Godot.Modding.Utility.Extensions;
 
 using Godot.Directory directory = new(); // Godot's Directory class
 directory.CopyContents("res://Mods/Mod 1", "user://Mods/Mod 1", true); // "true" specifies to perform recursive copy - copying all files inside subdirectories and so on
+
 string userModsDirectory = ProjectSettings.GlobalizePath("user://Mods");
 string[] modDirectories = System.IO.Directory.GetDirectories(userModsDirectory);
+
 ModLoader.LoadMods(modDirectories);
 ```
 
