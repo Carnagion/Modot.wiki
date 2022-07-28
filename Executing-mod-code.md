@@ -11,6 +11,8 @@ private static void OnModStartup()
 ```
 Note that such methods need not be `public` - they can have any access modifier. It is also not mandatory for an assembly to have any methods marked with this attribute.
 
+Mods that require the `[ModStartup]` attribute will have to include **Modot** as a dependency - either through NuGet or by referencing a local assembly path.
+
 # Supplying parameters
 
 It is even possible to supply parameters to code using the `[ModStartup]` attribute (though they must be compile-time constants):
